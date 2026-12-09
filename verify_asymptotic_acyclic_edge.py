@@ -303,8 +303,8 @@ def exact_tree_checks():
         denominator *= scale
 
     selection, willingness = Counter(), Counter()
-    marginals = {3: [0] * 3, 4: [0] * 4}
-    actual_joint, upper_joint = Counter(), Counter()
+    actual_joint = Counter()
+    pattern_weights = {3: Counter(), 4: Counter()}
     total = outcomes = 0
     for states in product(*choices):
         raw, kept, weights = zip(*states)
@@ -331,20 +331,28 @@ def exact_tree_checks():
             size = len(upper)
             assert not actual or all(upper)
             actual_joint[size] += weight * actual
-            upper_joint[size] += weight * all(upper)
-            for index, event in enumerate(upper):
-                marginals[size][index] += weight * event
+            pattern_weights[size][upper] += weight
 
     assert outcomes == 5 ** 7 and total == denominator
     assert all(Fraction(selection[x, t], total) == target for x in range(7) for t in (1, 2))
     assert all(Fraction(willingness[key], total) == val for key, val in expected.items())
     probabilities = {}
-    for size in (3, 4):
-        assert 0 < actual_joint[size] <= upper_joint[size]
-        assert all(0 < mass < total for mass in marginals[size])
-        assert upper_joint[size] * total ** (size - 1) == math.prod(marginals[size])
+    for size, law in pattern_weights.items():
+        assert sum(law.values()) == total
+        marginals = [sum(weight for pattern, weight in law.items() if pattern[i])
+                     for i in range(size)]
+        assert all(0 < mass < total for mass in marginals)
+        # Multiply the product-law identity by total ** size to use integers.
+        scale = total ** (size - 1)
+        for pattern in product((False, True), repeat=size):
+            product_mass = math.prod(mass if present else total - mass
+                                     for present, mass in zip(pattern, marginals))
+            assert law[pattern] * scale == product_mass
+
+        all_success = law[(True,) * size]
+        assert 0 < actual_joint[size] <= all_success
         probabilities[str(size)] = {"actual": str(Fraction(actual_joint[size], total)),
-                                    "relaxed": str(Fraction(upper_joint[size], total))}
+                                    "relaxed": str(Fraction(all_success, total))}
     return {"outcomes": outcomes, "selection_marginals": 14, "directed_message_probabilities": len(expected),
             "selection_mass_per_round": str(target), "joint_probabilities": probabilities}
 
@@ -607,6 +615,31 @@ def graph_trials():
 
 
 def overlap_checks():
+    # Edge i joins vertices i and i+1 modulo j. Count free vertices directly
+    # from the endpoints fixed by the pins, independently of the gap formulas.
+    def free_vertices(edges, pins):
+        fixed = {vertex for i in pins for vertex in edges[i]}
+        return len(edges) - len(fixed)
+
+    matching_patterns = run_patterns = 0
+    for j in range(4, 13, 2):
+        edges = [(i, (i + 1) % j) for i in range(j)]
+        for parity in (0, 1):
+            for b in range(1, j // 2 + 1):
+                for pins in combinations(range(parity, j, 2), b):
+                    assert free_vertices(edges, pins) == j - 2 * b
+                    matching_patterns += 1
+
+        # Fix xy at position zero. Its two neighboring edges cannot be shared.
+        eligible = range(2, j - 1)
+        for b in range(1, len(eligible) + 1):
+            for shared in combinations(eligible, b):
+                n = sum(i - 1 not in shared for i in shared)
+                assert free_vertices(edges, (0,) + shared) == j - b - n - 2
+                run_patterns += 1
+    assert matching_patterns == 238
+    assert run_patterns == 677
+
     # Check the D cancellation and the color-wise refinement at several pins.
     examples = 0
     for degree in (97, 512):
@@ -623,7 +656,11 @@ def overlap_checks():
                 assert raw == split and sum(n ** b for n in by_label) <= m ** b
                 assert rho ** (j - b) <= rho ** (j // 2)
                 examples += 1
-    return {"exact_cancellations": examples}
+    return {
+        "exact_cancellations": examples,
+        "matching_patterns": matching_patterns,
+        "run_patterns": run_patterns,
+    }
 
 
 def main():

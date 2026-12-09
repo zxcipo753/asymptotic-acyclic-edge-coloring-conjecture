@@ -108,7 +108,9 @@
     "product_bound": "2025/2401"
   },
   "overlapping_cycles": {
-    "exact_cancellations": 30
+    "exact_cancellations": 30,
+    "matching_patterns": 238,
+    "run_patterns": 677
   },
   "parameters": {
     "completion_charge_bound": "407/1020",
