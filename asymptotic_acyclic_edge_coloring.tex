@@ -1255,11 +1255,38 @@ cutoffs the program checks properness and absence of bichromatic squares
 directly on the selected edge sets. The uniform probability estimates
 are proved analytically.
 
+\paragraph{Lean 4 formalization.}
+We formalized Theorem~\ref{thm:main} in Lean~4.35.0 with a pinned Mathlib
+revision. The specification \nolinkurl{AECC.SpecGate.AsymptoticAcyclicEdgeColoringStmt}
+is stated directly on Mathlib's \texttt{SimpleGraph}. A coloring assigns
+colors to the unordered pairs (\texttt{Sym2}) in \texttt{edgeSet}. The
+cycle condition uses \texttt{Walk.IsCycle} and the degree bound uses
+\texttt{maxDegree}. The lemma \nolinkurl{AECC.spec_gate_rfl} identifies
+this specification with the expanded statement by definitional equality.
+The theorem \nolinkurl{AECC.asymptotic_acyclic_edge_coloring} transports
+the proof on \mbox{\texttt{Fin} $n$} to arbitrary finite vertex types by graph
+isomorphism. The formalization proves the finite-product inequalities
+of Markov, Chernoff, Hoeffding, and Harris, the symmetric and variable
+forms of the Lov\'asz Local Lemma, and Bernshteyn's Local Cut
+Lemma~\cite[Theorem~2.5]{bernlcl} from first principles in the finite setting.
+
+The $31$ source files (\texttt{AECC.lean} and $30$ modules under
+\texttt{AECC/}) total $25{,}336$ lines and contain no \texttt{sorry},
+\texttt{admit}, custom axioms, or \texttt{native\_decide}.
+The closed proof exported by \texttt{leanexport} contains $32{,}560$
+declarations ($252{,}947{,}305$ bytes) and uses only \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}. Both
+\texttt{leanchecker --from-export} and \texttt{leanchecker-paranoid
+--from-export} accepted the export. The independent Rust typechecker
+\texttt{nanoda\_bin} checked $34{,}131$ declarations without errors.
+A separate module check, \texttt{lake env leanchecker --fresh
+AECC.MainTheorem}, also succeeded.
+
 \paragraph{Author contributions and use of AI.}
 Qian Peng and Peiwei Wu formulated the partial-coloring approach,
 directed the proof strategy, and take responsibility for the content of
 the paper. AI assistants (Codex and Antigravity) contributed to proof
-exploration, verification scripting, and manuscript drafting.
+exploration, verification scripting, Lean~4 formalization, and manuscript drafting.
 
 \begin{thebibliography}{99}
 \bibitem{amr} N. Alon, C. McDiarmid and B. Reed.

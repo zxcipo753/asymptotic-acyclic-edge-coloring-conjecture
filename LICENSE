@@ -13,7 +13,8 @@ https://creativecommons.org/licenses/by/4.0/legalcode.en
 
 Verification software
 
-The following MIT License applies to verify_asymptotic_acyclic_edge.py.
+The following MIT License applies to verify_asymptotic_acyclic_edge.py and
+the Lean 4 formalization under lean/.
 SPDX-License-Identifier: MIT
 
 Copyright (c) 2026 Qian Peng and Peiwei Wu

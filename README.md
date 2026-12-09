@@ -1,6 +1,6 @@
 # The asymptotic acyclic edge coloring conjecture
 
-Qian Peng and Peiwei Wu · December 9, 2026 · Version 1.1.0
+Qian Peng and Peiwei Wu · December 9, 2026 · Version 2.0.0
 
 For every $E>0$, every finite simple graph of maximum degree at most $D$ admits an acyclic edge coloring with at most $(1+E)D$ colors once $D$ is sufficiently large in terms of $E$. In particular, the acyclic chromatic index has leading term equal to the maximum degree. The conjectured additive bound of two extra colors remains open.
 
@@ -38,6 +38,20 @@ To compare a new run byte for byte with the recorded JSON without creating a sec
 OMP_NUM_THREADS=1 python3 -B verify_asymptotic_acyclic_edge.py --output - | cmp verification_summary.json -
 ```
 
+## Lean 4 formalization
+
+The Lean proof of Theorem 1 assigns colors to the edges of a Mathlib `SimpleGraph` and rules out two-color cycles. The theorem `AECC.asymptotic_acyclic_edge_coloring` transports the result from `Fin n` to any finite vertex type. The 31 source files use Lean 4.35.0 and Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679`. [Theorem statement](lean/AECC/SpecGate.lean) · [Main theorem](lean/AECC/MainTheorem.lean)
+
+To build the proof and check its export, run these commands from the repository root with `leanexport`, `leanchecker`, `leanchecker-paranoid`, and `nanoda_bin` available in the Lake environment.
+
+```sh
+cd lean
+lake build AECC AECC.MainTheorem
+python3 -B check_lean.py
+```
+
+The verifier checks the source and axiom dependencies, then exports the main theorem and its definitional equality check. Both Lean kernels accepted the 32,560-declaration export. The independent Rust typechecker `nanoda_bin` reported 34,131 declarations checked without errors. To repeat the fresh check of the module and its imports as well, run `python3 -B check_lean.py --fresh` from `lean/`. [Verification script](lean/check_lean.py)
+
 ## Building the paper
 
 The LaTeX source contains both TikZ figures and the bibliography. Build it with Tectonic.
@@ -48,4 +62,4 @@ tectonic asymptotic_acyclic_edge_coloring.tex
 
 ## License
 
-The manuscript, figures, documentation and verification summary use Creative Commons Attribution 4.0 International. The Python verifier uses the MIT License. [License terms](LICENSE)
+The manuscript, figures, documentation and verification summary use Creative Commons Attribution 4.0 International. The MIT License covers `verify_asymptotic_acyclic_edge.py` and the Lean 4 formalization under `lean/`. [License terms](LICENSE)
