@@ -1,0 +1,92 @@
+{
+  "title": "The asymptotic acyclic edge coloring conjecture",
+  "resource_type": {
+    "id": "publication-preprint"
+  },
+  "publication_date": "2026-12-09",
+  "version": "1.0.0",
+  "publisher": "Zenodo",
+  "creators": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0009-2486-2485"
+          }
+        ]
+      },
+      "affiliations": []
+    },
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Peiwei",
+        "family_name": "Wu",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0008-3096-1669"
+          }
+        ]
+      },
+      "affiliations": []
+    }
+  ],
+  "contributors": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0009-2486-2485"
+          }
+        ]
+      },
+      "affiliations": [],
+      "role": {
+        "id": "contactperson"
+      }
+    }
+  ],
+  "description": "For every positive surplus E, every finite simple graph of maximum degree at most D admits an acyclic edge coloring with at most (1 + E)D colors for all sufficiently large D. Independent sampling and removal of short incidence cycles give local trees of edge–color assignments. A synchronous selection process on these trees bounds the joint probability of specified colors and vacancies. This estimate controls both intermediate bichromatic cycles and mixed squares during completion. A final recoloring removes long cycles with a constant density of additional colors.",
+  "subjects": [
+    {
+      "subject": "Acyclic chromatic index"
+    },
+    {
+      "subject": "Edge coloring"
+    },
+    {
+      "subject": "Nibble"
+    },
+    {
+      "subject": "Local lemma"
+    },
+    {
+      "subject": "05C15"
+    },
+    {
+      "subject": "05D40"
+    }
+  ],
+  "languages": [
+    {
+      "id": "eng"
+    }
+  ],
+  "rights": [
+    {
+      "id": "cc-by-4.0"
+    },
+    {
+      "id": "mit"
+    }
+  ]
+}

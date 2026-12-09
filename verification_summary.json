@@ -1,0 +1,184 @@
+{
+  "bipartite_trials": {
+    "graph": "K_80,80",
+    "incidence_cutoffs": [
+      6,
+      110
+    ],
+    "palette": 120,
+    "rounds": 3,
+    "samples": [
+      {
+        "110": {
+          "retained_assignments": 1512,
+          "selected_jobs": 170,
+          "square_factors": 0
+        },
+        "6": {
+          "retained_assignments": 7059,
+          "selected_jobs": 842,
+          "square_factors": 890
+        },
+        "sampled_assignments": 7829
+      },
+      {
+        "110": {
+          "retained_assignments": 1640,
+          "selected_jobs": 207,
+          "square_factors": 0
+        },
+        "6": {
+          "retained_assignments": 6912,
+          "selected_jobs": 869,
+          "square_factors": 790
+        },
+        "sampled_assignments": 7750
+      },
+      {
+        "110": {
+          "retained_assignments": 1772,
+          "selected_jobs": 217,
+          "square_factors": 0
+        },
+        "6": {
+          "retained_assignments": 7022,
+          "selected_jobs": 865,
+          "square_factors": 886
+        },
+        "sampled_assignments": 7643
+      },
+      {
+        "110": {
+          "retained_assignments": 1769,
+          "selected_jobs": 222,
+          "square_factors": 0
+        },
+        "6": {
+          "retained_assignments": 6873,
+          "selected_jobs": 869,
+          "square_factors": 760
+        },
+        "sampled_assignments": 7583
+      },
+      {
+        "110": {
+          "retained_assignments": 1679,
+          "selected_jobs": 224,
+          "square_factors": 0
+        },
+        "6": {
+          "retained_assignments": 6900,
+          "selected_jobs": 885,
+          "square_factors": 759
+        },
+        "sampled_assignments": 7690
+      }
+    ],
+    "seed": 99
+  },
+  "exact_tree": {
+    "directed_message_probabilities": 20,
+    "joint_probabilities": {
+      "3": {
+        "actual": "36114882072436028711/1648394964947649996000",
+        "relaxed": "7627642320743/237391725330375"
+      },
+      "4": {
+        "actual": "5543864527074551395987/329678992989529999200000",
+        "relaxed": "1932097804039903/47478345066075000"
+      }
+    },
+    "outcomes": 78125,
+    "selection_marginals": 14,
+    "selection_mass_per_round": "3/32"
+  },
+  "fresh_extensions": {
+    "fresh_extension_ranks": [
+      11,
+      11,
+      11,
+      11
+    ],
+    "initial_rank": 11,
+    "reused_color_rank": 13
+  },
+  "marked_paths": {
+    "bit_outcomes": 8,
+    "no_witness": "295/343",
+    "product_bound": "2025/2401"
+  },
+  "overlapping_cycles": {
+    "exact_cancellations": 30
+  },
+  "parameters": {
+    "completion_charge_bound": "407/1020",
+    "fixed_palette_cutoffs": {
+      "101/100": 4808,
+      "8/5": 98,
+      "9/5": 82
+    },
+    "local_cut_charge_ratio": "133057/1047552",
+    "surplus_examples": {
+      "1/10": {
+        "cycle_cutoff": 2248,
+        "recoloring_thresholds": {
+          "10000": 1044649,
+          "1000000": 1298031,
+          "1000000000": 1651708
+        }
+      },
+      "1/100": {
+        "cycle_cutoff": 27608,
+        "recoloring_thresholds": {
+          "10000": 102553042,
+          "1000000": 153381493,
+          "1000000000": 188749200
+        }
+      },
+      "1/2": {
+        "cycle_cutoff": 400,
+        "recoloring_thresholds": {
+          "10000": 153393,
+          "1000000": 192673,
+          "1000000000": 249261
+        }
+      },
+      "1/4": {
+        "cycle_cutoff": 834,
+        "recoloring_thresholds": {
+          "10000": 153393,
+          "1000000": 192673,
+          "1000000000": 249261
+        }
+      }
+    }
+  },
+  "path_proposals": {
+    "conditional_vacancy": "3/4",
+    "three_edge_outcomes": 64,
+    "two_edge_outcomes": 16,
+    "two_end_probability": "8/729"
+  },
+  "status": "passed",
+  "tree_supports": {
+    "center_pairs": 27300,
+    "pairs_by_type_and_distance": {
+      "assignment-assignment/2": 146,
+      "assignment-assignment/4": 505,
+      "assignment-assignment/6": 1421,
+      "assignment-assignment/8": 2917,
+      "assignment-assignment/far": 3411,
+      "assignment-job/3": 342,
+      "assignment-job/5": 924,
+      "assignment-job/7": 2334,
+      "assignment-job/far": 10800,
+      "job-job/4": 136,
+      "job-job/6": 318,
+      "job-job/8": 714,
+      "job-job/far": 3332
+    },
+    "radius": 4,
+    "seed": 12345,
+    "trees": 300
+  }
+}
